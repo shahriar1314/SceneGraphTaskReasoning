@@ -151,27 +151,6 @@ class FeatureExtractionNode(Node):
             else:
                 det_summary += ", masks: none"
 
-            # results = self.detector.predict(
-            #     source=rgb_cv,
-            #     conf=self.conf_thres,
-            #     iou=self.iou_thres,
-            #     max_det=self.max_det,
-            #     verbose=False
-            # )[0]
-
-            # boxes_xyxy = results.boxes.xyxy.cpu().numpy() if results.boxes is not None else np.zeros((0, 4))
-            # cls_ids = results.boxes.cls.cpu().numpy().astype(int) if results.boxes is not None else np.zeros((0,), dtype=int)
-
-            # names = results.names  # dict: cls_id -> label
-            # labels = [names[c] if c in names else str(c) for c in cls_ids]
-
-            # # This is your (B, S) output for now:
-            # # B = boxes_xyxy, S = labels
-            # det_summary = f"det: {len(labels)} objects"
-            # if len(labels) > 0:
-            #     # print first few
-            #     preview = ", ".join(labels[:5])
-            #     det_summary += f" [{preview}{'...' if len(labels) > 5 else ''}]"
 
         self.get_logger().info(
             f"[{self.frame_count:06d}] dt={dt_ms:.1f}ms "
