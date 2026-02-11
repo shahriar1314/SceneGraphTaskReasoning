@@ -1,0 +1,18 @@
+feature_extraction_node:
+  ros__parameters:
+    use_sim_time: true
+
+    rgb_topic: /tesse/left_cam/rgb/image_raw
+    depth_topic: /tesse/depth_cam/mono/image_raw
+    camera_info_topic: /tesse/left_cam/camera_info
+    odom_topic: /tesse/odom
+
+    sync_queue_size: 50
+    sync_slop_sec: 0.08
+    use_odom: true
+
+    enable_detector: true
+    yolo_model: yolov8n-seg.pt
+    conf_thres: 0.35
+    iou_thres: 0.5
+    max_det: 50
